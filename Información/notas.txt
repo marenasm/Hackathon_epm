@@ -1,0 +1,10 @@
+al momento de medir el gas (con los macromedidores), se tiene en cuenta el volumen, la presión y la temperatura, eso con el objetivo de dar una precisión en la medida y no tener datos errones.
+en los anillos están instalando macromedidores para monitorear el volumen de gas que pasa a la red.
+3.3% de la perdida es reconocido por la empresa (la tolerancia para la comparación en el balance) con respecto a lo medido con el macromedidor de ciudad.
+
+tolerancia del balance: tolerancia_balance = volumen_macromedidor*3.3%
+Balance: volumen_macromedidor - Suma(Usuarios de la subred) +- tolerancia_balance
+
+graficas:
+presion vs tiempo
+consumo, facturado, perdida, vs tiempo

@@ -1,0 +1,104 @@
+Descripción: 
+ 
+Este  reto  se  enmarca  en  el  caso  de  uso  de  Gestión  Inteligente  del  Gas,  el  cual 
+incorpora tecnologías de Macromedición  Tele gestionada que permiten censar de 
+forma remota variables operativas como presión, temperatura, volumen corregido y 
+volumen no corregido. 
+ 
+Estos  dispositivos  posibilitan  el  monitoreo  continuo  de  la  red  de  distribución 
+secundaria,  la  conformación  de  balances  de  gas  y  la  detección  temprana  de 
+pérdidas o ineficiencias en la operación. 
+ 
+El  Balance  de  Gas  se  define  como  la  diferencia  entre  el  volumen  corregido  (m³) 
+facturado a los clientes asociados a un punto específico de la red (por ejemplo, una 
+válvula de anillo) y el volumen corregido (m³) registrado por el equipo de medición 
+instalado en dicho punto. 
+ 
+A partir de esta comparación se determinan las pérdidas (desbalance) expresadas 
+en metros cúbicos, y el índice de pérdidas, que corresponde al porcentaje resultante 
+de dividir el desbalance entre el volumen de entrada (inyectado). En otras palabras, 
+el balance refleja la diferencia entre el volumen de entrada (inyectado) y el volumen 
+de salida (consumido) en un tramo determinado de la red. 
+ 
+La solución de Macromedición Tele gestionada se implementa en puntos 
+estratégicos  de  la  red  de  gas  durante  períodos  definidos,  con  el  propósito  de 
+monitorear  los  consumos,  validar  el  comportamiento  operativo  y  determinar  la 
+existencia de desbalances. 
+Tras la toma de medidas, se obtiene un histórico de variables registradas, índices 
+de pérdidas y consumos de los usuarios asociados a la válvula de anillo analizada. 
+ 
+Con base en este contexto, se requiere estimar y calcular los balances 
+correspondientes  a  los  meses  posteriores  al  cese  de  la  medición  tele  gestionada 
+(agosto de 2025). 
+ 
+Para  ello  se  dispone  de  una  base  de  datos  histórica  de  variables  registradas  por 
+macro medidores tele gestionados, junto con sus balances históricos y los 
+consumos mensuales de los clientes asociados a cada punto de anillo. 
+ 
+El desarrollo de un modelo predictivo de Balances Virtuales permitirá proyectar los 
+resultados  de  los  períodos  sin  medición  física,  dando  continuidad  al  seguimiento 
+operativo de dichos puntos. 
+ 
+Esta  herramienta  posibilitará  detectar  reincidencias,  anomalías  o  desbalances 
+posteriores,  alertar  oportunamente  al  equipo  operativo,  y  soportar  decisiones 
+informadas que contribuyan a una gestión eficiente, preventiva y digitalizada de la 
+red de distribución de gas natural de EPM.
+
+Los datos que se suministraran y son necesarios para el desarrollo se describen a 
+continuación: 
+ 
+• Datos de entrada  
+o Número de puntos/ válvulas monitoreadas (ID único por punto). 
+o Número de puntos/ válvulas a pronosticar (ID). 
+o Periodo  de  los  registros  (fechas  inicio/fin)  y  horizonte  deseado  de 
+estimación (hasta fecha actual). 
+o Metadatos  de  unidades  (presión  en  bar/kgf/cm²/psi,  temperatura  en 
+°C/°F, volumen en m³ reales/estándar) y referencia estándar
+(condiciones base de corrección). 
+o Métricas  de  desempeño  objetivo  (ej.:  MAE,  RMSE  para  volumen; 
+precisión y recall para detección de anomalías; error % en índice de 
+pérdidas).
+
+• Variables Macromedición Telegestionada (datos horarios)  
+o ID punto / número de válvula. 
+o Timestamp (fecha y hora, zona horaria). 
+o Presión (unidad indicada). 
+o Temperatura. 
+o Volumen no corregido (lectura bruta). 
+o Volumen corregido (si el equipo entrega ambos). 
+o Factor de Corrección - KPT. 
+o Coordenadas geográficas. 
+o Índice  o número de  válvula  (donde  se  instala  el  macromedidor 
+telegestionada).  
+
+• Variables Usuarios (datos mensuales) 
+
+o Índice o número de válvula (a la cual están asociadas los usuarios). 
+o Identificador de cliente (ID contrato/contrato). 
+o Consumo facturado por mes (m3/mes). 
+o Presión (dato constante). 
+o Temperatura (dato constante). 
+o Factor de Corrección KPT aplicado en facturación (dato constante). 
+o Clase de Servicio (residencial, industrial, comercial, etc). 
+o Estrato (1, 2, 3, etc). 
+o Tipo Medidor. 
+o Marca Medidor. 
+ 
+• Balances (datos mensuales) 
+ 
+o Índice o número de válvula (punto de cálculo del balance). 
+o Mes / periodo. 
+o Volumen entrada (m³) — inyectado o medido por macromedidor. 
+o Volumen salida (m³) — suma consumos facturados asociados. 
+o Volumen pérdidas (m³) y cálculo del índice de pérdidas (%).
+
+Objetivo: 
+ 
+Desarrollar  e  implementar  un  modelo  predictivo  de  consumo  que  permita  realizar 
+balances virtuales en la red secundaria de distribución de gas natural, 
+específicamente en los puntos asociados a válvulas de anillo donde no se dispone 
+de  medición  en  tiempo  real  pero  sí  de  registros  históricos  de  macromedición. 
+Este  modelo  facilitará  la  identificación  oportuna  de  desbalances  y  anomalías  en 
+dichos tramos de la red, fortaleciendo la confiabilidad operativa, promoviendo una 
+gestión más eficiente de las operaciones y contribuyendo a la transformación digital 
+del sistema de distribución de gas natural de EPM.

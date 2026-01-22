@@ -1,0 +1,50 @@
+# ========================
+#  ENTORNOS VIRTUALES
+# ========================
+venv/
+.venv/
+env/
+.env/
+
+# ========================
+#  ARCHIVOS DEL SISTEMA
+# ========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.log
+.DS_Store
+Thumbs.db
+*egg-info/
+
+# ========================
+#  ARCHIVOS DE CONFIGURACIÓN
+# ========================
+*.json
+*.yml
+*.yaml
+*.toml
+
+# ========================
+#  ARCHIVOS DE PRUEBA
+# ========================
+*.ipynb_checkpoints
+*.test
+*.spec
+
+# ========================
+#  CONFIGURACIÓN PRIVADA
+# ========================
+*.env
+*.ini
+*.cfg
+*.toml
+
+# ========================
+#  VISUAL STUDIO CODE
+# ========================
+.vscode/
+*.code-workspace
+
